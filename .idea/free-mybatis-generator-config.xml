@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PersistentConfig">
+    <option name="historyConfigList">
+      <map>
+        <entry key="area">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java" />
+              <option name="daoName" value="Areamapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="Area" />
+              <option name="modelPackage" value="com.sw" />
+              <option name="name" value="area" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="area_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="area" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="basket">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="BasketDomain" />
+              <option name="daoPackage" value="generate" />
+              <option name="daoPostfix" value="Domain" />
+              <option name="modelMvnPath" value="src/main/java/com/sw" />
+              <option name="modelName" value="Basket" />
+              <option name="modelPackage" value="generate" />
+              <option name="name" value="basket" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="basket_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="basket" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="generator" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="category">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="CategoryDomain" />
+              <option name="daoPackage" value="generate" />
+              <option name="daoPostfix" value="Domain" />
+              <option name="modelMvnPath" value="src/main/java/com/sw" />
+              <option name="modelName" value="Category" />
+              <option name="modelPackage" value="generate" />
+              <option name="name" value="category" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="category_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="category" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="generator" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="index_img">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="IndexImgDomain" />
+              <option name="daoPackage" value="generate" />
+              <option name="daoPostfix" value="Domain" />
+              <option name="modelMvnPath" value="src/main/java/com/sw" />
+              <option name="modelName" value="IndexImg" />
+              <option name="modelPackage" value="generate" />
+              <option name="name" value="index_img" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="img_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="index_img" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="generator" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="member">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="Membermapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="Member" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="member" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="member" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="member_addr">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="MemberAddrmapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="MemberAddr" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="member_addr" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="addr_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="member_addr" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="member_collection">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="MemberCollectionmapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="MemberCollection" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="member_collection" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="member_collection" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="notice">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="Noticemapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="Notice" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="notice" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="notice" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="order">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="Ordermapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="Order" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="order" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="order_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="order" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="order_item">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="OrderItemmapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="OrderItem" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="order_item" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="order_item_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="order_item" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="prod">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="Prodmapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="Prod" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="prod" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="prod_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="prod" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="prod_comm">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="ProdCommmapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="ProdComm" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="prod_comm" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="prod_comm_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="prod_comm" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="prod_prop">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="ProdPropmapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="ProdProp" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="prod_prop" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="prop_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="prod_prop" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="prod_prop_value">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="ProdPropValuemapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="ProdPropValue" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="prod_prop_value" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="value_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="prod_prop_value" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="prod_tag">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="ProdTagmapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="ProdTag" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="prod_tag" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="prod_tag" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="prod_tag_reference">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="ProdTagReferencemapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="ProdTagReference" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="prod_tag_reference" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="reference_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="prod_tag_reference" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="sku">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="Skumapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="Sku" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="sku" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="sku_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="sku" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="sms_log">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="SmsLogmapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="SmsLog" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="sms_log" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="sms_log" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="sys_menu">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="SysMenumapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="SysMenu" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="sys_menu" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="menu_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="sys_menu" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="sys_role">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="SysRolemapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="SysRole" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="sys_role" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="role_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="sys_role" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="sys_role_menu">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="SysRoleMenumapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="SysRoleMenu" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="sys_role_menu" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="sys_role_menu" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="sys_user">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="SysUsermapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="SysUser" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="sys_user" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="user_id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="sys_user" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+        <entry key="sys_user_role">
+          <value>
+            <Config>
+              <option name="comment" value="true" />
+              <option name="daoMvnPath" value="src/main/java/com/sw" />
+              <option name="daoName" value="SysUserRolemapper" />
+              <option name="daoPackage" value="mapper" />
+              <option name="daoPostfix" value="mapper" />
+              <option name="modelMvnPath" value="src/main/java" />
+              <option name="modelName" value="SysUserRole" />
+              <option name="modelPackage" value="com.sw.domain" />
+              <option name="name" value="sys_user_role" />
+              <option name="overrideJava" value="true" />
+              <option name="overrideXML" value="true" />
+              <option name="primaryKey" value="id" />
+              <option name="projectFolder" value="$PROJECT_DIR$/power-common/common-base" />
+              <option name="tableName" value="sys_user_role" />
+              <option name="useLombokPlugin" value="true" />
+              <option name="useSchemaPrefix" value="true" />
+              <option name="xmlMvnPath" value="src/main/resources" />
+              <option name="xmlPackage" value="mapper" />
+            </Config>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

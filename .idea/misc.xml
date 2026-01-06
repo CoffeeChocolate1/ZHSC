@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-iaas/auth-server/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-iaas/gateway-server/pom.xml" />
+        <option value="$PROJECT_DIR$/power-business/pom.xml" />
+        <option value="$PROJECT_DIR$/power-business/manager-service/pom.xml" />
+        <option value="$PROJECT_DIR$/power-common/pom.xml" />
+        <option value="$PROJECT_DIR$/power-common/common-base/pom.xml" />
+        <option value="$PROJECT_DIR$/power-common/common-core/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-iaas/pom.xml" />
+        <option value="$PROJECT_DIR$/power-bussiness/pom.xml" />
+        <option value="$PROJECT_DIR$/power-bussiness/manager-service/pom.xml" />
+        <option value="$PROJECT_DIR$/power-bussiness/product-service/pom.xml" />
+        <option value="$PROJECT_DIR$/power-commom/pom.xml" />
+        <option value="$PROJECT_DIR$/power-commom/commom-base/pom.xml" />
+        <option value="$PROJECT_DIR$/power-commom/commom-core/pom.xml" />
+        <option value="$PROJECT_DIR$/power-comon/common-core/pom.xml" />
+        <option value="$PROJECT_DIR$/auth-server/pom.xml" />
+      </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/auth-server/pom.xml" />
+      </set>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_17" default="true" project-jdk-name="17" project-jdk-type="JavaSDK" />
+</project>
