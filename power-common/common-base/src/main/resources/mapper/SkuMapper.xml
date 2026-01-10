@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sw.mapper.SkuMapper">
+  <resultMap id="BaseResultMap" type="com.sw.domain.Sku">
+    <id column="sku_id" jdbcType="BIGINT" property="skuId" />
+    <result column="prod_id" jdbcType="BIGINT" property="prodId" />
+    <result column="properties" jdbcType="VARCHAR" property="properties" />
+    <result column="ori_price" jdbcType="DECIMAL" property="oriPrice" />
+    <result column="price" jdbcType="DECIMAL" property="price" />
+    <result column="stocks" jdbcType="INTEGER" property="stocks" />
+    <result column="actual_stocks" jdbcType="INTEGER" property="actualStocks" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="model_id" jdbcType="VARCHAR" property="modelId" />
+    <result column="pic" jdbcType="VARCHAR" property="pic" />
+    <result column="sku_name" jdbcType="VARCHAR" property="skuName" />
+    <result column="prod_name" jdbcType="VARCHAR" property="prodName" />
+    <result column="version" jdbcType="INTEGER" property="version" />
+    <result column="weight" jdbcType="DOUBLE" property="weight" />
+    <result column="volume" jdbcType="DOUBLE" property="volume" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    sku_id, prod_id, properties, ori_price, price, stocks, actual_stocks, update_time, 
+    create_time, model_id, pic, sku_name, prod_name, version, weight, volume, `status`
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from sku
+    where sku_id = #{skuId,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from sku
+    where sku_id = #{skuId,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="sku_id" keyProperty="skuId" parameterType="com.sw.domain.Sku" useGeneratedKeys="true">
+    insert into sku (prod_id, properties, ori_price, 
+      price, stocks, actual_stocks, 
+      update_time, create_time, model_id, 
+      pic, sku_name, prod_name, 
+      version, weight, volume, 
+      `status`)
+    values (#{prodId,jdbcType=BIGINT}, #{properties,jdbcType=VARCHAR}, #{oriPrice,jdbcType=DECIMAL}, 
+      #{price,jdbcType=DECIMAL}, #{stocks,jdbcType=INTEGER}, #{actualStocks,jdbcType=INTEGER}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}, #{modelId,jdbcType=VARCHAR}, 
+      #{pic,jdbcType=VARCHAR}, #{skuName,jdbcType=VARCHAR}, #{prodName,jdbcType=VARCHAR}, 
+      #{version,jdbcType=INTEGER}, #{weight,jdbcType=DOUBLE}, #{volume,jdbcType=DOUBLE}, 
+      #{status,jdbcType=TINYINT})
+  </insert>
+  <insert id="insertSelective" keyColumn="sku_id" keyProperty="skuId" parameterType="com.sw.domain.Sku" useGeneratedKeys="true">
+    insert into sku
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="prodId != null">
+        prod_id,
+      </if>
+      <if test="properties != null">
+        properties,
+      </if>
+      <if test="oriPrice != null">
+        ori_price,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="stocks != null">
+        stocks,
+      </if>
+      <if test="actualStocks != null">
+        actual_stocks,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="modelId != null">
+        model_id,
+      </if>
+      <if test="pic != null">
+        pic,
+      </if>
+      <if test="skuName != null">
+        sku_name,
+      </if>
+      <if test="prodName != null">
+        prod_name,
+      </if>
+      <if test="version != null">
+        version,
+      </if>
+      <if test="weight != null">
+        weight,
+      </if>
+      <if test="volume != null">
+        volume,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="prodId != null">
+        #{prodId,jdbcType=BIGINT},
+      </if>
+      <if test="properties != null">
+        #{properties,jdbcType=VARCHAR},
+      </if>
+      <if test="oriPrice != null">
+        #{oriPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="stocks != null">
+        #{stocks,jdbcType=INTEGER},
+      </if>
+      <if test="actualStocks != null">
+        #{actualStocks,jdbcType=INTEGER},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="modelId != null">
+        #{modelId,jdbcType=VARCHAR},
+      </if>
+      <if test="pic != null">
+        #{pic,jdbcType=VARCHAR},
+      </if>
+      <if test="skuName != null">
+        #{skuName,jdbcType=VARCHAR},
+      </if>
+      <if test="prodName != null">
+        #{prodName,jdbcType=VARCHAR},
+      </if>
+      <if test="version != null">
+        #{version,jdbcType=INTEGER},
+      </if>
+      <if test="weight != null">
+        #{weight,jdbcType=DOUBLE},
+      </if>
+      <if test="volume != null">
+        #{volume,jdbcType=DOUBLE},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.sw.domain.Sku">
+    update sku
+    <set>
+      <if test="prodId != null">
+        prod_id = #{prodId,jdbcType=BIGINT},
+      </if>
+      <if test="properties != null">
+        properties = #{properties,jdbcType=VARCHAR},
+      </if>
+      <if test="oriPrice != null">
+        ori_price = #{oriPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="stocks != null">
+        stocks = #{stocks,jdbcType=INTEGER},
+      </if>
+      <if test="actualStocks != null">
+        actual_stocks = #{actualStocks,jdbcType=INTEGER},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="modelId != null">
+        model_id = #{modelId,jdbcType=VARCHAR},
+      </if>
+      <if test="pic != null">
+        pic = #{pic,jdbcType=VARCHAR},
+      </if>
+      <if test="skuName != null">
+        sku_name = #{skuName,jdbcType=VARCHAR},
+      </if>
+      <if test="prodName != null">
+        prod_name = #{prodName,jdbcType=VARCHAR},
+      </if>
+      <if test="version != null">
+        version = #{version,jdbcType=INTEGER},
+      </if>
+      <if test="weight != null">
+        weight = #{weight,jdbcType=DOUBLE},
+      </if>
+      <if test="volume != null">
+        volume = #{volume,jdbcType=DOUBLE},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+    </set>
+    where sku_id = #{skuId,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.sw.domain.Sku">
+    update sku
+    set prod_id = #{prodId,jdbcType=BIGINT},
+      properties = #{properties,jdbcType=VARCHAR},
+      ori_price = #{oriPrice,jdbcType=DECIMAL},
+      price = #{price,jdbcType=DECIMAL},
+      stocks = #{stocks,jdbcType=INTEGER},
+      actual_stocks = #{actualStocks,jdbcType=INTEGER},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      model_id = #{modelId,jdbcType=VARCHAR},
+      pic = #{pic,jdbcType=VARCHAR},
+      sku_name = #{skuName,jdbcType=VARCHAR},
+      prod_name = #{prodName,jdbcType=VARCHAR},
+      version = #{version,jdbcType=INTEGER},
+      weight = #{weight,jdbcType=DOUBLE},
+      volume = #{volume,jdbcType=DOUBLE},
+      `status` = #{status,jdbcType=TINYINT}
+    where sku_id = #{skuId,jdbcType=BIGINT}
+  </update>
+</mapper>

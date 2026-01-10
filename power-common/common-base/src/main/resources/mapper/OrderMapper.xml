@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sw.mapper.OrderMapper">
+  <resultMap id="BaseResultMap" type="com.sw.domain.Order">
+    <id column="order_id" jdbcType="BIGINT" property="orderId" />
+    <result column="open_id" jdbcType="VARCHAR" property="openId" />
+    <result column="order_number" jdbcType="VARCHAR" property="orderNumber" />
+    <result column="total_money" jdbcType="DECIMAL" property="totalMoney" />
+    <result column="actual_total" jdbcType="DECIMAL" property="actualTotal" />
+    <result column="remarks" jdbcType="VARCHAR" property="remarks" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="dvy_type" jdbcType="VARCHAR" property="dvyType" />
+    <result column="dvy_id" jdbcType="BIGINT" property="dvyId" />
+    <result column="dvy_flow_id" jdbcType="VARCHAR" property="dvyFlowId" />
+    <result column="freight_amount" jdbcType="DECIMAL" property="freightAmount" />
+    <result column="addr_order_id" jdbcType="BIGINT" property="addrOrderId" />
+    <result column="product_nums" jdbcType="INTEGER" property="productNums" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="pay_time" jdbcType="TIMESTAMP" property="payTime" />
+    <result column="dvy_time" jdbcType="TIMESTAMP" property="dvyTime" />
+    <result column="finally_time" jdbcType="TIMESTAMP" property="finallyTime" />
+    <result column="cancel_time" jdbcType="TIMESTAMP" property="cancelTime" />
+    <result column="is_payed" jdbcType="INTEGER" property="isPayed" />
+    <result column="delete_status" jdbcType="INTEGER" property="deleteStatus" />
+    <result column="refund_sts" jdbcType="INTEGER" property="refundSts" />
+    <result column="reduce_amount" jdbcType="DECIMAL" property="reduceAmount" />
+    <result column="close_type" jdbcType="TINYINT" property="closeType" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    order_id, open_id, order_number, total_money, actual_total, remarks, `status`, dvy_type, 
+    dvy_id, dvy_flow_id, freight_amount, addr_order_id, product_nums, create_time, update_time, 
+    pay_time, dvy_time, finally_time, cancel_time, is_payed, delete_status, refund_sts, 
+    reduce_amount, close_type
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from order
+    where order_id = #{orderId,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from order
+    where order_id = #{orderId,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="order_id" keyProperty="orderId" parameterType="com.sw.domain.Order" useGeneratedKeys="true">
+    insert into order (open_id, order_number, total_money, 
+      actual_total, remarks, `status`, 
+      dvy_type, dvy_id, dvy_flow_id, 
+      freight_amount, addr_order_id, product_nums, 
+      create_time, update_time, pay_time, 
+      dvy_time, finally_time, cancel_time, 
+      is_payed, delete_status, refund_sts, 
+      reduce_amount, close_type)
+    values (#{openId,jdbcType=VARCHAR}, #{orderNumber,jdbcType=VARCHAR}, #{totalMoney,jdbcType=DECIMAL}, 
+      #{actualTotal,jdbcType=DECIMAL}, #{remarks,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{dvyType,jdbcType=VARCHAR}, #{dvyId,jdbcType=BIGINT}, #{dvyFlowId,jdbcType=VARCHAR}, 
+      #{freightAmount,jdbcType=DECIMAL}, #{addrOrderId,jdbcType=BIGINT}, #{productNums,jdbcType=INTEGER}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{payTime,jdbcType=TIMESTAMP}, 
+      #{dvyTime,jdbcType=TIMESTAMP}, #{finallyTime,jdbcType=TIMESTAMP}, #{cancelTime,jdbcType=TIMESTAMP}, 
+      #{isPayed,jdbcType=INTEGER}, #{deleteStatus,jdbcType=INTEGER}, #{refundSts,jdbcType=INTEGER},
+      #{reduceAmount,jdbcType=DECIMAL}, #{closeType,jdbcType=TINYINT})
+  </insert>
+  <insert id="insertSelective" keyColumn="order_id" keyProperty="orderId" parameterType="com.sw.domain.Order" useGeneratedKeys="true">
+    insert into order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="openId != null">
+        open_id,
+      </if>
+      <if test="orderNumber != null">
+        order_number,
+      </if>
+      <if test="totalMoney != null">
+        total_money,
+      </if>
+      <if test="actualTotal != null">
+        actual_total,
+      </if>
+      <if test="remarks != null">
+        remarks,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="dvyType != null">
+        dvy_type,
+      </if>
+      <if test="dvyId != null">
+        dvy_id,
+      </if>
+      <if test="dvyFlowId != null">
+        dvy_flow_id,
+      </if>
+      <if test="freightAmount != null">
+        freight_amount,
+      </if>
+      <if test="addrOrderId != null">
+        addr_order_id,
+      </if>
+      <if test="productNums != null">
+        product_nums,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="payTime != null">
+        pay_time,
+      </if>
+      <if test="dvyTime != null">
+        dvy_time,
+      </if>
+      <if test="finallyTime != null">
+        finally_time,
+      </if>
+      <if test="cancelTime != null">
+        cancel_time,
+      </if>
+      <if test="isPayed != null">
+        is_payed,
+      </if>
+      <if test="deleteStatus != null">
+        delete_status,
+      </if>
+      <if test="refundSts != null">
+        refund_sts,
+      </if>
+      <if test="reduceAmount != null">
+        reduce_amount,
+      </if>
+      <if test="closeType != null">
+        close_type,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="openId != null">
+        #{openId,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNumber != null">
+        #{orderNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="totalMoney != null">
+        #{totalMoney,jdbcType=DECIMAL},
+      </if>
+      <if test="actualTotal != null">
+        #{actualTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="remarks != null">
+        #{remarks,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="dvyType != null">
+        #{dvyType,jdbcType=VARCHAR},
+      </if>
+      <if test="dvyId != null">
+        #{dvyId,jdbcType=BIGINT},
+      </if>
+      <if test="dvyFlowId != null">
+        #{dvyFlowId,jdbcType=VARCHAR},
+      </if>
+      <if test="freightAmount != null">
+        #{freightAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="addrOrderId != null">
+        #{addrOrderId,jdbcType=BIGINT},
+      </if>
+      <if test="productNums != null">
+        #{productNums,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="payTime != null">
+        #{payTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dvyTime != null">
+        #{dvyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="finallyTime != null">
+        #{finallyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cancelTime != null">
+        #{cancelTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isPayed != null">
+        #{isPayed,jdbcType=INTEGER},
+      </if>
+      <if test="deleteStatus != null">
+        #{deleteStatus,jdbcType=INTEGER},
+      </if>
+      <if test="refundSts != null">
+        #{refundSts,jdbcType=INTEGER},
+      </if>
+      <if test="reduceAmount != null">
+        #{reduceAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="closeType != null">
+        #{closeType,jdbcType=TINYINT},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.sw.domain.Order">
+    update order
+    <set>
+      <if test="openId != null">
+        open_id = #{openId,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNumber != null">
+        order_number = #{orderNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="totalMoney != null">
+        total_money = #{totalMoney,jdbcType=DECIMAL},
+      </if>
+      <if test="actualTotal != null">
+        actual_total = #{actualTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="remarks != null">
+        remarks = #{remarks,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="dvyType != null">
+        dvy_type = #{dvyType,jdbcType=VARCHAR},
+      </if>
+      <if test="dvyId != null">
+        dvy_id = #{dvyId,jdbcType=BIGINT},
+      </if>
+      <if test="dvyFlowId != null">
+        dvy_flow_id = #{dvyFlowId,jdbcType=VARCHAR},
+      </if>
+      <if test="freightAmount != null">
+        freight_amount = #{freightAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="addrOrderId != null">
+        addr_order_id = #{addrOrderId,jdbcType=BIGINT},
+      </if>
+      <if test="productNums != null">
+        product_nums = #{productNums,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="payTime != null">
+        pay_time = #{payTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dvyTime != null">
+        dvy_time = #{dvyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="finallyTime != null">
+        finally_time = #{finallyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cancelTime != null">
+        cancel_time = #{cancelTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isPayed != null">
+        is_payed = #{isPayed,jdbcType=INTEGER},
+      </if>
+      <if test="deleteStatus != null">
+        delete_status = #{deleteStatus,jdbcType=INTEGER},
+      </if>
+      <if test="refundSts != null">
+        refund_sts = #{refundSts,jdbcType=INTEGER},
+      </if>
+      <if test="reduceAmount != null">
+        reduce_amount = #{reduceAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="closeType != null">
+        close_type = #{closeType,jdbcType=TINYINT},
+      </if>
+    </set>
+    where order_id = #{orderId,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.sw.domain.Order">
+    update order
+    set open_id = #{openId,jdbcType=VARCHAR},
+      order_number = #{orderNumber,jdbcType=VARCHAR},
+      total_money = #{totalMoney,jdbcType=DECIMAL},
+      actual_total = #{actualTotal,jdbcType=DECIMAL},
+      remarks = #{remarks,jdbcType=VARCHAR},
+      `status` = #{status,jdbcType=INTEGER},
+      dvy_type = #{dvyType,jdbcType=VARCHAR},
+      dvy_id = #{dvyId,jdbcType=BIGINT},
+      dvy_flow_id = #{dvyFlowId,jdbcType=VARCHAR},
+      freight_amount = #{freightAmount,jdbcType=DECIMAL},
+      addr_order_id = #{addrOrderId,jdbcType=BIGINT},
+      product_nums = #{productNums,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      pay_time = #{payTime,jdbcType=TIMESTAMP},
+      dvy_time = #{dvyTime,jdbcType=TIMESTAMP},
+      finally_time = #{finallyTime,jdbcType=TIMESTAMP},
+      cancel_time = #{cancelTime,jdbcType=TIMESTAMP},
+      is_payed = #{isPayed,jdbcType=INTEGER},
+      delete_status = #{deleteStatus,jdbcType=INTEGER},
+      refund_sts = #{refundSts,jdbcType=INTEGER},
+      reduce_amount = #{reduceAmount,jdbcType=DECIMAL},
+      close_type = #{closeType,jdbcType=TINYINT}
+    where order_id = #{orderId,jdbcType=BIGINT}
+  </update>
+</mapper>

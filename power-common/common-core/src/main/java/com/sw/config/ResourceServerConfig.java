@@ -30,6 +30,7 @@ import java.io.PrintWriter;
  * Spring Security 的作用域是进程内，WebSecurityConfigurerAdapter只对本进程里的容器生效
  * auth-server 的那条过滤器链管不到 order-service 里的请求
  */
+
 @Configuration
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 public class ResourceServerConfig extends WebSecurityConfigurerAdapter {

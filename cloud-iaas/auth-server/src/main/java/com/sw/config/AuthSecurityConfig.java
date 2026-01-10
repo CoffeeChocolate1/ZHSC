@@ -32,52 +32,55 @@ import java.time.Duration;
 import java.util.UUID;
 
 
+
+
 /**
- * Security的安全框架配置类
+ * Security安全框架配置类
  */
+
+
+
 @Configuration
 public class AuthSecurityConfig extends WebSecurityConfigurerAdapter {
 
-
     @Autowired
-    private UserDetailServiceImpl userDetailService;
+    private UserDetailServiceImpl userDetailsService;
 
     @Autowired
     private StringRedisTemplate stringRedisTemplate;
 
-
-
     /**
-     * 设置security走我们自己设置的token认证流程
+     * 设置Security安全框架走自己的认证流程
      * @param auth
      * @throws Exception
      */
     @Override
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-        //userDetailsService需要的参数是userDetailsService，但是我们需要使用自己的token认证流程，而不是使用security默认的token认证流程
-        //所以，我们需要编写一个项目自己的认证流程UserDetailServiceImpl类来实现框架的userDetailsService类，并作为参数返回
-        auth.userDetailsService(userDetailService);
+        auth.userDetailsService(userDetailsService);
     }
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-        //关闭跨站请求伪装
+        // 关闭跨站请求伪造
         http.cors().disable();
-        //关闭跨域请求
+        // 关闭跨域请求
         http.csrf().disable();
-        //关闭session使用策略
+        // 关闭session使用策略
         http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        //配置登录信息
+
+        // 配置登录信息
         http.formLogin()
-                .loginProcessingUrl(AuthConstants.LOGIN_URL)  //设置登录的url地址
-                .successHandler(authenticationSuccessHandler())      //设置登录成功处理器
-                .failureHandler(authenticationFailureHandler());     //设置登录失败处理器
-        //配置登出信息
+                .loginProcessingUrl(AuthConstants.LOGIN_URL)// 设置登录URL
+                .successHandler(authenticationSuccessHandler())   // 设置登录成功处理器
+                .failureHandler(authenticationFailureHandler());  // 调协登录失败处理器
+
+        // 配置登出信息
         http.logout()
-                .logoutUrl(AuthConstants.LOGOUT_URL)  //设置登出的url地址
-                .logoutSuccessHandler(logoutSuccessHandler());     //设置登出成功处理器
-        //要求所有的请求都需要进行身份验证
-        http.authorizeRequests().anyRequest().authenticated();
+                .logoutUrl(AuthConstants.LOGOUT_URL)// 设置登出URL
+                .logoutSuccessHandler(logoutSuccessHandler());// 设置登出成功处理器
+
+        // 要求所有请求都需要进行身份的认证
+        http.authorizeHttpRequests().anyRequest().authenticated();
     }
 
     /**
@@ -167,7 +170,8 @@ public class AuthSecurityConfig extends WebSecurityConfigurerAdapter {
 
             // 从请求头中获取token
             String authorization = request.getHeader(AuthConstants.AUTHORIZATION);
-            String token = authorization.replaceFirst(AuthConstants.BEARER, "");
+            //String token = authorization.replaceFirst(AuthConstants.BEARER, "");
+            String token = authorization.replaceFirst("(?i)^Bearer\\s+", "");
             // 将当前token从redis中删除
             stringRedisTemplate.delete(AuthConstants.LOGIN_TOKEN_PREFIX+token);
 

@@ -17,6 +17,8 @@ import javax.servlet.http.HttpServletRequest;
  *  浏览器 -> A服务 -> B服务
  *  定时器 -> A服务
  */
+
+
 @Component
 public class FeignInterceptor implements RequestInterceptor {
 
@@ -36,7 +38,6 @@ public class FeignInterceptor implements RequestInterceptor {
                 return;
             }
         }
-        //从定时器过来的请求，肯定是无法通过浏览器获取到token的，所以需要我们写一个固定token
         requestTemplate.header(AuthConstants.AUTHORIZATION,AuthConstants.BEARER+"20bdc1e7-99e0-437e-8a96-cf14afdd1d5b");
 
     }

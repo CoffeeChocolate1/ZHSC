@@ -4,6 +4,7 @@ package com.sw.constant;
  * 认证授权常量类
  */
 public interface AuthConstants {
+
     /**
      * 在请求头中存放token值的KEY
      */
@@ -12,13 +13,13 @@ public interface AuthConstants {
     /**
      * token值的前缀
      */
-    String BEARER = "bearer";
+    String BEARER = "bearer ";
 
     /**
      * token值存放在redis中的前缀
      */
+    String LOGIN_TOKEN_PREFIX = "login_token:";
 
-    String LOGIN_TOKEN_PREFIX = "login_token";
 
     /**
      * 登录URL

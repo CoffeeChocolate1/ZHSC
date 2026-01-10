@@ -29,7 +29,6 @@ public class Result<T> implements Serializable {
 
     /**
      * 操作成功
-     * @param data
      * @return
      * @param <T>
      */

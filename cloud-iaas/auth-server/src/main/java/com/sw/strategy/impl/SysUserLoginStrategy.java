@@ -29,7 +29,9 @@ public class SysUserLoginStrategy implements LoginStrategy {
         LoginSysUser loginSysUser = loginSysUserMapper.selectOne(new LambdaQueryWrapper<LoginSysUser>()
                 .eq(LoginSysUser::getUsername, username)
         );
-
+        /*LoginSysUser loginSysUser = loginSysUserMapper.selectOne(new QueryWrapper<LoginSysUser>()
+                .eq("username", username)
+        );*/
         if (ObjectUtil.isNotNull(loginSysUser)) {
             // 根据用户标识查询用户的权限集合
             Set<String> perms = loginSysUserMapper.selectPermsByUserId(loginSysUser.getUserId());
@@ -50,3 +52,4 @@ public class SysUserLoginStrategy implements LoginStrategy {
         return null;
     }
 }
+

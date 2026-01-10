@@ -40,6 +40,11 @@ public class UserDetailServiceImpl implements UserDetailsService {
         // 从请求头中获取登录类型
         String loginType = request.getHeader(AuthConstants.LOGIN_TYPE);
         // 判断请求来自于哪个系统
+        /*if (AuthConstants.SYS_USER_LOGIN.equals(loginType)) {
+            // 商城后台管理系统流程
+        } else {
+            // 商城用户购物系统流程
+        }*/
         if (!StringUtils.hasText(loginType)) {
             throw new InternalAuthenticationServiceException("非法登录，登录类型不匹配");
         }

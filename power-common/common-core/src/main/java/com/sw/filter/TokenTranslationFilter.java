@@ -61,6 +61,7 @@ public class TokenTranslationFilter extends OncePerRequestFilter {
      * @throws ServletException
      * @throws IOException
      */
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         // 从请求头中获取Authorization的值，格式为:bearer token
@@ -68,7 +69,8 @@ public class TokenTranslationFilter extends OncePerRequestFilter {
         // 判断是否有值
         if (StringUtils.hasText(authorizationValue)) {
             // 获取token
-            String token = authorizationValue.replaceFirst(AuthConstants.BEARER, "");
+            //String token = authorizationValue.replaceFirst(AuthConstants.BEARER, "");
+            String token = authorizationValue.replaceFirst("(?i)^Bearer\\s+", "");
             // 判断token是否有值
             if (StringUtils.hasText(token)) {
                 // 解决token续签的问题
@@ -96,4 +98,4 @@ public class TokenTranslationFilter extends OncePerRequestFilter {
         }
         filterChain.doFilter(request,response);
     }
-}
+    }
