@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: manager-service
+  cloud:
+    nacos:
+      server-addr: 192.168.27.137:8848
+      username: nacos
+      password: nacos
+      discovery:
+        namespace: ff7bcf8c-9d55-4d1b-aa3f-de54c630f2df
+        group: A_GROUP
+        service: ${spring.application.name}
+      config:
+        namespace: ${spring.cloud.nacos.discovery.namespace}
+        group: ${spring.cloud.nacos.discovery.group}
+        prefix: ${spring.application.name}
+        file-extension: yml
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+  profiles:
+    active: dev
+#mybatis-plus:
+#  global-config:
+#    db-config:
+#      update-strategy: not_empty  # 全局修改mybatisplus字段更新策略
+#server:
+#  port: 8081
+#swagger3:
+#  base-package: com.sw.controller
+#  name: vincent
+#  url: https://www.bjsw.com
+#  email: bjsw@126.com
+#  title: 后台管理系统-系统管理模块接口
+#  description: 实现后台管理系统的所有接口,根路径/manager-service
+#  license: vincent
+#  licenseUrl: https://www.bjsw.com
+#  terms-of-service-url: https://www.bjsw.com
+#  version: 1.0
+#aliyun:
+#  oss:
+#    endpoint: oss-cn-beijing.aliyuncs.com
+#    bucketName: abc-shop
+#    accessKeyId: LTAI5t9XZiy6XQRyVhszD5zy
+#    accessKeySecret: 9LX317PFh6wt2JlUfcjj4vd5PThPO3

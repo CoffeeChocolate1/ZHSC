@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sw.mapper.ProdCommMapper">
+  <resultMap id="BaseResultMap" type="com.sw.domain.ProdComm">
+    <id column="prod_comm_id" jdbcType="BIGINT" property="prodCommId" />
+    <result column="prod_id" jdbcType="BIGINT" property="prodId" />
+    <result column="prod_name" jdbcType="VARCHAR" property="prodName" />
+    <result column="order_item_id" jdbcType="BIGINT" property="orderItemId" />
+    <result column="open_id" jdbcType="VARCHAR" property="openId" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+    <result column="reply_content" jdbcType="VARCHAR" property="replyContent" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="reply_time" jdbcType="TIMESTAMP" property="replyTime" />
+    <result column="reply_sts" jdbcType="INTEGER" property="replySts" />
+    <result column="postip" jdbcType="VARCHAR" property="postip" />
+    <result column="score" jdbcType="TINYINT" property="score" />
+    <result column="useful_counts" jdbcType="INTEGER" property="usefulCounts" />
+    <result column="pics" jdbcType="VARCHAR" property="pics" />
+    <result column="is_anonymous" jdbcType="INTEGER" property="isAnonymous" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="evaluate" jdbcType="TINYINT" property="evaluate" />
+    <result column="shop_id" jdbcType="BIGINT" property="shopId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    prod_comm_id, prod_id, prod_name, order_item_id, open_id, content, reply_content, 
+    create_time, reply_time, reply_sts, postip, score, useful_counts, pics, is_anonymous, 
+    `status`, evaluate, shop_id
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod_comm
+    where prod_comm_id = #{prodCommId,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from prod_comm
+    where prod_comm_id = #{prodCommId,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="prod_comm_id" keyProperty="prodCommId" parameterType="com.sw.domain.ProdComm" useGeneratedKeys="true">
+    insert into prod_comm (prod_id, prod_name, order_item_id, 
+      open_id, content, reply_content, 
+      create_time, reply_time, reply_sts, 
+      postip, score, useful_counts, 
+      pics, is_anonymous, `status`, 
+      evaluate, shop_id)
+    values (#{prodId,jdbcType=BIGINT}, #{prodName,jdbcType=VARCHAR}, #{orderItemId,jdbcType=BIGINT}, 
+      #{openId,jdbcType=VARCHAR}, #{content,jdbcType=VARCHAR}, #{replyContent,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{replyTime,jdbcType=TIMESTAMP}, #{replySts,jdbcType=INTEGER}, 
+      #{postip,jdbcType=VARCHAR}, #{score,jdbcType=TINYINT}, #{usefulCounts,jdbcType=INTEGER}, 
+      #{pics,jdbcType=VARCHAR}, #{isAnonymous,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, 
+      #{evaluate,jdbcType=TINYINT}, #{shopId,jdbcType=BIGINT})
+  </insert>
+  <insert id="insertSelective" keyColumn="prod_comm_id" keyProperty="prodCommId" parameterType="com.sw.domain.ProdComm" useGeneratedKeys="true">
+    insert into prod_comm
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="prodId != null">
+        prod_id,
+      </if>
+      <if test="prodName != null">
+        prod_name,
+      </if>
+      <if test="orderItemId != null">
+        order_item_id,
+      </if>
+      <if test="openId != null">
+        open_id,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="replyContent != null">
+        reply_content,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="replyTime != null">
+        reply_time,
+      </if>
+      <if test="replySts != null">
+        reply_sts,
+      </if>
+      <if test="postip != null">
+        postip,
+      </if>
+      <if test="score != null">
+        score,
+      </if>
+      <if test="usefulCounts != null">
+        useful_counts,
+      </if>
+      <if test="pics != null">
+        pics,
+      </if>
+      <if test="isAnonymous != null">
+        is_anonymous,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="evaluate != null">
+        evaluate,
+      </if>
+      <if test="shopId != null">
+        shop_id,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="prodId != null">
+        #{prodId,jdbcType=BIGINT},
+      </if>
+      <if test="prodName != null">
+        #{prodName,jdbcType=VARCHAR},
+      </if>
+      <if test="orderItemId != null">
+        #{orderItemId,jdbcType=BIGINT},
+      </if>
+      <if test="openId != null">
+        #{openId,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="replyContent != null">
+        #{replyContent,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="replyTime != null">
+        #{replyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="replySts != null">
+        #{replySts,jdbcType=INTEGER},
+      </if>
+      <if test="postip != null">
+        #{postip,jdbcType=VARCHAR},
+      </if>
+      <if test="score != null">
+        #{score,jdbcType=TINYINT},
+      </if>
+      <if test="usefulCounts != null">
+        #{usefulCounts,jdbcType=INTEGER},
+      </if>
+      <if test="pics != null">
+        #{pics,jdbcType=VARCHAR},
+      </if>
+      <if test="isAnonymous != null">
+        #{isAnonymous,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="evaluate != null">
+        #{evaluate,jdbcType=TINYINT},
+      </if>
+      <if test="shopId != null">
+        #{shopId,jdbcType=BIGINT},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.sw.domain.ProdComm">
+    update prod_comm
+    <set>
+      <if test="prodId != null">
+        prod_id = #{prodId,jdbcType=BIGINT},
+      </if>
+      <if test="prodName != null">
+        prod_name = #{prodName,jdbcType=VARCHAR},
+      </if>
+      <if test="orderItemId != null">
+        order_item_id = #{orderItemId,jdbcType=BIGINT},
+      </if>
+      <if test="openId != null">
+        open_id = #{openId,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="replyContent != null">
+        reply_content = #{replyContent,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="replyTime != null">
+        reply_time = #{replyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="replySts != null">
+        reply_sts = #{replySts,jdbcType=INTEGER},
+      </if>
+      <if test="postip != null">
+        postip = #{postip,jdbcType=VARCHAR},
+      </if>
+      <if test="score != null">
+        score = #{score,jdbcType=TINYINT},
+      </if>
+      <if test="usefulCounts != null">
+        useful_counts = #{usefulCounts,jdbcType=INTEGER},
+      </if>
+      <if test="pics != null">
+        pics = #{pics,jdbcType=VARCHAR},
+      </if>
+      <if test="isAnonymous != null">
+        is_anonymous = #{isAnonymous,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="evaluate != null">
+        evaluate = #{evaluate,jdbcType=TINYINT},
+      </if>
+      <if test="shopId != null">
+        shop_id = #{shopId,jdbcType=BIGINT},
+      </if>
+    </set>
+    where prod_comm_id = #{prodCommId,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.sw.domain.ProdComm">
+    update prod_comm
+    set prod_id = #{prodId,jdbcType=BIGINT},
+      prod_name = #{prodName,jdbcType=VARCHAR},
+      order_item_id = #{orderItemId,jdbcType=BIGINT},
+      open_id = #{openId,jdbcType=VARCHAR},
+      content = #{content,jdbcType=VARCHAR},
+      reply_content = #{replyContent,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      reply_time = #{replyTime,jdbcType=TIMESTAMP},
+      reply_sts = #{replySts,jdbcType=INTEGER},
+      postip = #{postip,jdbcType=VARCHAR},
+      score = #{score,jdbcType=TINYINT},
+      useful_counts = #{usefulCounts,jdbcType=INTEGER},
+      pics = #{pics,jdbcType=VARCHAR},
+      is_anonymous = #{isAnonymous,jdbcType=INTEGER},
+      `status` = #{status,jdbcType=INTEGER},
+      evaluate = #{evaluate,jdbcType=TINYINT},
+      shop_id = #{shopId,jdbcType=BIGINT}
+    where prod_comm_id = #{prodCommId,jdbcType=BIGINT}
+  </update>
+</mapper>

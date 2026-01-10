@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sw.mapper.ProdMapper">
+  <resultMap id="BaseResultMap" type="com.sw.domain.Prod">
+    <id column="prod_id" jdbcType="BIGINT" property="prodId" />
+    <result column="prod_name" jdbcType="VARCHAR" property="prodName" />
+    <result column="shop_id" jdbcType="BIGINT" property="shopId" />
+    <result column="ori_price" jdbcType="DECIMAL" property="oriPrice" />
+    <result column="price" jdbcType="DECIMAL" property="price" />
+    <result column="brief" jdbcType="VARCHAR" property="brief" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+    <result column="pic" jdbcType="VARCHAR" property="pic" />
+    <result column="imgs" jdbcType="VARCHAR" property="imgs" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="category_id" jdbcType="BIGINT" property="categoryId" />
+    <result column="sold_num" jdbcType="INTEGER" property="soldNum" />
+    <result column="total_stocks" jdbcType="INTEGER" property="totalStocks" />
+    <result column="delivery_mode" jdbcType="OTHER" property="deliveryMode" />
+    <result column="delivery_template_id" jdbcType="BIGINT" property="deliveryTemplateId" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="putaway_time" jdbcType="TIMESTAMP" property="putawayTime" />
+    <result column="version" jdbcType="INTEGER" property="version" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    prod_id, prod_name, shop_id, ori_price, price, brief, content, pic, imgs, `status`, 
+    category_id, sold_num, total_stocks, delivery_mode, delivery_template_id, create_time, 
+    update_time, putaway_time, version
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod
+    where prod_id = #{prodId,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from prod
+    where prod_id = #{prodId,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="prod_id" keyProperty="prodId" parameterType="com.sw.domain.Prod" useGeneratedKeys="true">
+    insert into prod (prod_name, shop_id, ori_price, 
+      price, brief, content, 
+      pic, imgs, `status`, 
+      category_id, sold_num, total_stocks, 
+      delivery_mode, delivery_template_id, create_time, 
+      update_time, putaway_time, version
+      )
+    values (#{prodName,jdbcType=VARCHAR}, #{shopId,jdbcType=BIGINT}, #{oriPrice,jdbcType=DECIMAL}, 
+      #{price,jdbcType=DECIMAL}, #{brief,jdbcType=VARCHAR}, #{content,jdbcType=VARCHAR}, 
+      #{pic,jdbcType=VARCHAR}, #{imgs,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{categoryId,jdbcType=BIGINT}, #{soldNum,jdbcType=INTEGER}, #{totalStocks,jdbcType=INTEGER}, 
+      #{deliveryMode,jdbcType=OTHER}, #{deliveryTemplateId,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{putawayTime,jdbcType=TIMESTAMP}, #{version,jdbcType=INTEGER}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="prod_id" keyProperty="prodId" parameterType="com.sw.domain.Prod" useGeneratedKeys="true">
+    insert into prod
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="prodName != null">
+        prod_name,
+      </if>
+      <if test="shopId != null">
+        shop_id,
+      </if>
+      <if test="oriPrice != null">
+        ori_price,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="brief != null">
+        brief,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="pic != null">
+        pic,
+      </if>
+      <if test="imgs != null">
+        imgs,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="categoryId != null">
+        category_id,
+      </if>
+      <if test="soldNum != null">
+        sold_num,
+      </if>
+      <if test="totalStocks != null">
+        total_stocks,
+      </if>
+      <if test="deliveryMode != null">
+        delivery_mode,
+      </if>
+      <if test="deliveryTemplateId != null">
+        delivery_template_id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="putawayTime != null">
+        putaway_time,
+      </if>
+      <if test="version != null">
+        version,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="prodName != null">
+        #{prodName,jdbcType=VARCHAR},
+      </if>
+      <if test="shopId != null">
+        #{shopId,jdbcType=BIGINT},
+      </if>
+      <if test="oriPrice != null">
+        #{oriPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="brief != null">
+        #{brief,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="pic != null">
+        #{pic,jdbcType=VARCHAR},
+      </if>
+      <if test="imgs != null">
+        #{imgs,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="categoryId != null">
+        #{categoryId,jdbcType=BIGINT},
+      </if>
+      <if test="soldNum != null">
+        #{soldNum,jdbcType=INTEGER},
+      </if>
+      <if test="totalStocks != null">
+        #{totalStocks,jdbcType=INTEGER},
+      </if>
+      <if test="deliveryMode != null">
+        #{deliveryMode,jdbcType=OTHER},
+      </if>
+      <if test="deliveryTemplateId != null">
+        #{deliveryTemplateId,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="putawayTime != null">
+        #{putawayTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="version != null">
+        #{version,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.sw.domain.Prod">
+    update prod
+    <set>
+      <if test="prodName != null">
+        prod_name = #{prodName,jdbcType=VARCHAR},
+      </if>
+      <if test="shopId != null">
+        shop_id = #{shopId,jdbcType=BIGINT},
+      </if>
+      <if test="oriPrice != null">
+        ori_price = #{oriPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="brief != null">
+        brief = #{brief,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="pic != null">
+        pic = #{pic,jdbcType=VARCHAR},
+      </if>
+      <if test="imgs != null">
+        imgs = #{imgs,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="categoryId != null">
+        category_id = #{categoryId,jdbcType=BIGINT},
+      </if>
+      <if test="soldNum != null">
+        sold_num = #{soldNum,jdbcType=INTEGER},
+      </if>
+      <if test="totalStocks != null">
+        total_stocks = #{totalStocks,jdbcType=INTEGER},
+      </if>
+      <if test="deliveryMode != null">
+        delivery_mode = #{deliveryMode,jdbcType=OTHER},
+      </if>
+      <if test="deliveryTemplateId != null">
+        delivery_template_id = #{deliveryTemplateId,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="putawayTime != null">
+        putaway_time = #{putawayTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="version != null">
+        version = #{version,jdbcType=INTEGER},
+      </if>
+    </set>
+    where prod_id = #{prodId,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.sw.domain.Prod">
+    update prod
+    set prod_name = #{prodName,jdbcType=VARCHAR},
+      shop_id = #{shopId,jdbcType=BIGINT},
+      ori_price = #{oriPrice,jdbcType=DECIMAL},
+      price = #{price,jdbcType=DECIMAL},
+      brief = #{brief,jdbcType=VARCHAR},
+      content = #{content,jdbcType=VARCHAR},
+      pic = #{pic,jdbcType=VARCHAR},
+      imgs = #{imgs,jdbcType=VARCHAR},
+      `status` = #{status,jdbcType=INTEGER},
+      category_id = #{categoryId,jdbcType=BIGINT},
+      sold_num = #{soldNum,jdbcType=INTEGER},
+      total_stocks = #{totalStocks,jdbcType=INTEGER},
+      delivery_mode = #{deliveryMode,jdbcType=OTHER},
+      delivery_template_id = #{deliveryTemplateId,jdbcType=BIGINT},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      putaway_time = #{putawayTime,jdbcType=TIMESTAMP},
+      version = #{version,jdbcType=INTEGER}
+    where prod_id = #{prodId,jdbcType=BIGINT}
+  </update>
+</mapper>
